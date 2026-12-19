@@ -8,6 +8,7 @@ trap 'rm -rf "$stage"' EXIT
 app="$stage/FinderCreate.app"
 ext="$app/Contents/PlugIns/FinderCreateExtension.appex"
 mkdir -p "$app/Contents/Resources" "$app/Contents/MacOS" "$ext/Contents/MacOS" "$ext/Contents/Resources"
+cp Config/FinderCreate.icns "$app/Contents/Resources/"
 cp Config/App.plist "$app/Contents/Info.plist"
 cp Config/Extension.plist "$ext/Contents/Info.plist"
 for bundle in "$app" "$ext"; do
@@ -26,11 +27,21 @@ for bundle in "$app" "$ext"; do
         cp "$src/$plist.strings" "$dest/InfoPlist.strings"
     done
 done
-target="$(uname -m)-apple-macos14.0"
-xcrun swiftc -O -target "$target" -framework FinderSync Sources/main.swift App/*.swift DesktopPreview/*.swift Sources/FolderAccess.swift Sources/Templates.swift Sources/CreationRequest.swift Sources/FormatCatalog.swift -o "$app/Contents/MacOS/FinderCreate"
-xcrun swiftc -O -target "$target" -module-name FinderCreateMenu -parse-as-library -application-extension \
-  -framework FinderSync -Xlinker -e -Xlinker _NSExtensionMain \
-  Sources/Templates.swift Sources/FormatCatalog.swift Sources/CreationRequest.swift Sources/FinderCreateExtension.swift -o "$ext/Contents/MacOS/FinderCreateExtension"
+build_slice() {
+    local target="$1-apple-macos14.0"
+    xcrun swiftc -O -target "$target" -framework FinderSync Sources/main.swift App/*.swift DesktopPreview/*.swift Sources/FolderAccess.swift Sources/Templates.swift Sources/CreationRequest.swift Sources/FormatCatalog.swift -o "$stage/app-$1"
+    xcrun swiftc -O -target "$target" -module-name FinderCreateMenu -parse-as-library -application-extension \
+      -framework FinderSync -Xlinker -e -Xlinker _NSExtensionMain \
+      Sources/Templates.swift Sources/FormatCatalog.swift Sources/CreationRequest.swift Sources/FinderCreateExtension.swift -o "$stage/extension-$1"
+}
+if [[ "${FINDERCREATE_UNIVERSAL:-0}" == 1 ]]; then
+    build_slice arm64
+    build_slice x86_64
+else
+    build_slice "$(uname -m)"
+fi
+xcrun lipo -create "$stage"/app-* -output "$app/Contents/MacOS/FinderCreate"
+xcrun lipo -create "$stage"/extension-* -output "$ext/Contents/MacOS/FinderCreateExtension"
 plutil -lint "$app/Contents/Info.plist" "$ext/Contents/Info.plist" >/dev/null
 identity=${FINDERCREATE_SIGN_IDENTITY:--}
 if [[ -z "${FINDERCREATE_SIGN_IDENTITY+x}" ]] && security find-identity -v -p codesigning | /usr/bin/grep -q '"Local Finder New File Code Signing"'; then

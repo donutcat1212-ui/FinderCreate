@@ -2,12 +2,13 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>CFBundleIdentifier</key><string>local.george.FinderCreate</string>
+  <key>CFBundleIconFile</key><string>FinderCreate.icns</string>
   <key>CFBundleName</key><string>FinderCreate</string>
   <key>CFBundleDisplayName</key><string>FinderCreate</string>
   <key>CFBundleExecutable</key><string>FinderCreate</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleVersion</key><string>2</string>
-  <key>CFBundleShortVersionString</key><string>2.0</string>
+  <key>CFBundleVersion</key><string>3</string>
+  <key>CFBundleShortVersionString</key><string>2.1</string>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>NSAppleEventsUsageDescription</key><string>FinderCreate uses Finder to open folders, select files, and rename new files.</string>
