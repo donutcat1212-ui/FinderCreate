@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>local.george.FinderCreate.Extension</string>
+  <key>CFBundleName</key><string>FinderCreate</string>
+  <key>CFBundleDisplayName</key><string>New File in Finder</string>
+  <key>CFBundleExecutable</key><string>FinderCreateExtension</string>
+  <key>CFBundlePackageType</key><string>XPC!</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleVersion</key><string>2</string>
+  <key>CFBundleShortVersionString</key><string>2.0</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>NSExtension</key><dict>
+    <key>NSExtensionPointIdentifier</key><string>com.apple.FinderSync</string>
+    <key>NSExtensionAttributes</key><dict/>
+    <key>NSExtensionPrincipalClass</key><string>FinderCreateExtension</string>
+  </dict>
+</dict></plist>

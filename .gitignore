@@ -1,0 +1,10 @@
+.DS_Store
+.build/
+build/
+*.app/
+*.appex/
+*.env
+.env.*
+*.p12
+*.mobileprovision
+DesktopPreview/Запустить.command
