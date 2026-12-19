@@ -8,17 +8,13 @@ macOS 14 or later · Apple silicon and Intel · English and Russian
 
 When I switched from Windows to Mac, I really missed **Right-click → New → Text Document**. I also missed being able to click the address bar, paste a path and hit Enter. I wrote FinderCreate so I could do both in Finder.
 
-[![FinderCreate in Finder. Create Ideas.txt and navigate to a folder using the path bar.](Docs/FinderCreate.gif)](https://github.com/donutcat1212-ui/FinderCreate/releases/latest/download/FinderCreate.mp4)
-
-[Download the 22-second screen recording (MP4)](https://github.com/donutcat1212-ui/FinderCreate/releases/latest/download/FinderCreate.mp4)
+![FinderCreate in Finder. Create Ideas.txt and navigate to a folder using the path bar.](Docs/FinderCreate.gif)
 
 ## First launch
 
-1. Open the DMG, drag **FinderCreate** to **Applications**, then launch it from there.
-2. If macOS says it cannot verify the developer, follow [Apple’s instructions](https://support.apple.com/en-us/102445). This build uses an ad hoc signature and has not been notarized. Only if you trust this download, go to **System Settings → Privacy & Security → Open Anyway** for FinderCreate.
-3. In FinderCreate, click **Open Accessibility Settings** and enable FinderCreate. It uses Accessibility to follow the Finder menu and path bar. Allow control of Finder when macOS asks so the app can rename files and open folders.
-
-The document icon with a plus sign opens settings in the menu bar. You can turn off **Open at login** under **General**. macOS may also ask about access to other apps’ data because FinderCreate shares templates with its Finder extension.
+1. Open the DMG, drag **FinderCreate** to **Applications**, then open it from there.
+2. If macOS can’t verify FinderCreate and you trust this copy, go to **System Settings → Privacy & Security**. Click **Open Anyway** next to FinderCreate and confirm.
+3. Click **Open Accessibility Settings** in FinderCreate and enable **FinderCreate**. Allow it to control Finder when prompted.
 
 ## Create a new file with a right-click
 
@@ -30,9 +26,11 @@ On empty space, FinderCreate draws its own panel alongside Finder’s menu. For 
 
 If the name is taken, FinderCreate appends a number, such as `Untitled Document (2).docx`. You can rename the file immediately. On the desktop, Finder controls icon placement when sorting or stacks are enabled.
 
+To turn off **Open at login**, go to **Settings → General**.
+
 ### Use your own templates
 
-Open **Settings → New File Menu** from the menu bar. Drag a file into a group to add a copy as a template. For example, add a report with your usual headings, label it “New Weekly Report” and set the file name to “Report”. Changes to the original file do not update this copy. Use **Replace Template** to refresh it.
+Click the document icon with a plus sign in the menu bar and choose **Settings → New File Menu**. Drag a file into a group to add a copy as a template. For example, add a report with your usual headings, label it “New Weekly Report” and set the file name to “Report”. Changes to the original file do not update this copy. Use **Replace Template** to refresh it.
 
 Drag formats to reorder them, show them only with Option, or hide them. The interface follows your macOS language preferences. Your custom labels and names stay in place when the language changes.
 
